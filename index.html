@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ICS-CERT Training Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="scanline"></div>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <div>
+          <div class="logo-title">ICS-CERT</div>
+          <div class="logo-sub">Industrial Control Systems Training</div>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-btn active" onclick="showSection('modules')">Modules</button>
+        <button class="nav-btn" onclick="showSection('glossary')">Woordenlijst</button>
+        <button class="nav-btn" onclick="showSection('quiz')">Quiz</button>
+        <button class="nav-btn" onclick="showSection('alerts')">Alerts</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- MODULES -->
+    <section id="modules" class="section active">
+      <h2 class="section-title">Trainingsmodules</h2>
+      <div class="module-grid">
+
+        <div class="module-card" onclick="openModule(0)">
+          <div class="module-num">01</div>
+          <div class="module-icon">🏭</div>
+          <h3>ICS Architectuur</h3>
+          <p>Leer over de lagen van industriële controlesystemen: van veld-niveau tot enterprise.</p>
+          <div class="module-meta"><span class="tag">Beginner</span><span class="tag">25 min</span></div>
+        </div>
+
+        <div class="module-card" onclick="openModule(1)">
+          <div class="module-num">02</div>
+          <div class="module-icon">🔒</div>
+          <h3>Network Segmentatie</h3>
+          <p>DMZ-zones, firewalls en het Purdue-model voor OT/IT netwerk scheiding.</p>
+          <div class="module-meta"><span class="tag">Beginner</span><span class="tag">30 min</span></div>
+        </div>
+
+        <div class="module-card" onclick="openModule(2)">
+          <div class="module-num">03</div>
+          <div class="module-icon">📡</div>
+          <h3>ICS Protocollen</h3>
+          <p>Overzicht van Modbus, DNP3, IEC 61850 — hoe ze werken en hun beveiligingskenmerken.</p>
+          <div class="module-meta"><span class="tag">Gevorderd</span><span class="tag">40 min</span></div>
+        </div>
+
+        <div class="module-card" onclick="openModule(3)">
+          <div class="module-num">04</div>
+          <div class="module-icon">🛡️</div>
+          <h3>Anomalie Detectie</h3>
+          <p>Hoe verdacht netwerkverkeer te herkennen in OT-omgevingen met passieve monitoring.</p>
+          <div class="module-meta"><span class="tag">Gevorderd</span><span class="tag">35 min</span></div>
+        </div>
+
+        <div class="module-card" onclick="openModule(4)">
+          <div class="module-num">05</div>
+          <div class="module-icon">📋</div>
+          <h3>Incident Response</h3>
+          <p>Stap-voor-stap ICS incident response: detectie, isolatie, herstel en rapportage.</p>
+          <div class="module-meta"><span class="tag">Expert</span><span class="tag">50 min</span></div>
+        </div>
+
+        <div class="module-card" onclick="openModule(5)">
+          <div class="module-num">06</div>
+          <div class="module-icon">📊</div>
+          <h3>Risk Assessment</h3>
+          <p>NIST CSF en IEC 62443 frameworks toegepast op kritieke infrastructuur.</p>
+          <div class="module-meta"><span class="tag">Expert</span><span class="tag">45 min</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="glossary" class="section">
+      <h2 class="section-title">ICS Woordenlijst</h2>
+      <input type="text" id="glossary-search" placeholder="Zoek term..." oninput="filterGlossary()" class="search-input"/>
+      <div class="glossary-list" id="glossary-list"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="section">
+      <h2 class="section-title">Kennistoets</h2>
+      <div id="quiz-container">
+        <div id="quiz-start">
+          <p class="quiz-intro">Test je kennis van ICS/OT beveiliging met 10 vragen.</p>
+          <button class="btn-primary" onclick="startQuiz()">Start Quiz</button>
+        </div>
+        <div id="quiz-question" style="display:none"></div>
+        <div id="quiz-result" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- ALERTS -->
+    <section id="alerts" class="section">
+      <h2 class="section-title">CISA ICS Advisories (Gesimuleerd)</h2>
+      <div class="alerts-list" id="alerts-list"></div>
+    </section>
+  </main>
+
+  <!-- Module Modal -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
